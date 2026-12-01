@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국어 수업 | 우리 반 배움터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">📖</span>
+        <span class="brand-name">국어 수업</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#units-section" class="nav-link active">단원별 자료</a>
+        <a href="#quiz-section" class="nav-link">퀴즈 연결</a>
+        <a href="#padlet-section" class="nav-link">학생 공유 보드</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="teacherToggleBtn" class="btn btn-outline" type="button">
+          👩‍🏫 선생님 모드: <span id="teacherStatus">OFF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <div class="hero-badge">우리 반 온라인 배움터 ✨</div>
+      <h1 class="hero-title">국어 수업</h1>
+      <p class="hero-subtitle">
+        단원별 수업 자료를 확인하고, 퀴즈 사이트로 바로 연결하며,<br />
+        패들렛처럼 친구들과 나의 생각과 자료를 자유롭게 나누어요.
+      </p>
+      <div class="hero-quick-actions">
+        <a href="#units-section" class="btn btn-primary">📚 단원 자료 보기</a>
+        <button id="heroQuickQuizBtn" class="btn btn-accent" type="button">🎯 현재 단원 퀴즈 풀기</button>
+        <a href="#padlet-section" class="btn btn-soft">📌 내 자료 공유하기</a>
+      </div>
+    </section>
+
+    <!-- Section 1: 단원별 수업 자료 -->
+    <section id="units-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>📚 단원별 수업 자료</h2>
+          <p class="section-desc">단원을 선택하면 수업 자료와 연결된 퀴즈를 한눈에 볼 수 있어요.</p>
+        </div>
+        <div class="section-tools teacher-only hidden">
+          <button id="addUnitBtn" class="btn btn-outline btn-sm" type="button">+ 새 단원 추가</button>
+          <button id="exportDataBtn" class="btn btn-outline btn-sm" type="button" title="데이터 JSON 백업">💾 백업</button>
+          <label class="btn btn-outline btn-sm file-btn" title="JSON 백업 불러오기">
+            📂 불러오기
+            <input id="importDataInput" type="file" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <!-- Unit Tabs -->
+      <div id="unitTabs" class="unit-tabs" role="tablist"></div>
+
+      <!-- Active Unit Detail -->
+      <div id="unitDetailCard" class="unit-detail-card">
+        <div class="unit-detail-top">
+          <div>
+            <span id="activeUnitBadge" class="unit-badge">1단원</span>
+            <h3 id="activeUnitTitle" class="unit-title">문학의 향기</h3>
+            <p id="activeUnitGoal" class="unit-goal">작품에 담긴 가치와 정서를 이해하고 자신의 삶과 연결 지어 감상하기</p>
+          </div>
+          <div class="unit-auto-quiz-box">
+            <span class="auto-quiz-label">이 단원 퀴즈 자동 연결</span>
+            <button id="unitQuizLaunchBtn" class="btn btn-accent" type="button">
+              🎯 퀴즈 사이트 바로가기
+            </button>
+            <button id="editUnitQuizBtn" class="btn-link teacher-only hidden" type="button">
+              ⚙️ 퀴즈 링크 수정
+            </button>
+          </div>
+        </div>
+
+        <div class="materials-header">
+          <h4>📂 등록된 수업 자료 (<span id="materialCount">0</span>)</h4>
+          <button id="openAddMaterialBtn" class="btn btn-primary btn-sm teacher-only hidden" type="button">
+            + 수업 자료 올리기
+          </button>
+        </div>
+
+        <div id="materialsGrid" class="materials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: 학생 퀴즈 사이트 자동 연결 -->
+    <section id="quiz-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>🎯 학생 퀴즈 사이트 자동 연결</h2>
+          <p class="section-desc">단원별로 연결된 퀴즈(카훗, 퀴지즈, ZEP 퀴즈, 구글 폼 등)로 바로 이동하거나 연습 퀴즈를 풀 수 있어요.</p>
+        </div>
+        <button id="openMiniQuizBtn" class="btn btn-soft btn-sm" type="button">⚡ 내장 미니 국어 퀴즈 체험</button>
+      </div>
+
+      <div id="quizGrid" class="quiz-grid"></div>
+    </section>
+
+    <!-- Section 3: 패들렛형 학생 자료 공유 보드 -->
+    <section id="padlet-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>📌 학생 자료 공유 보드</h2>
+          <p class="section-desc">패들렛처럼 내가 찾은 자료, 감상문, 발표 링크를 친구들과 함께 나누어 보세요!</p>
+        </div>
+        <button id="openAddPostBtn" class="btn btn-primary" type="button">✏️ 내 자료 올리기</button>
+      </div>
+
+      <div id="boardFilters" class="board-filters"></div>
+      <div id="padletBoard" class="padlet-board"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>📖 나만의 국어 수업 배움터 · 선생님 모드에서 단원/자료/퀴즈 링크를 자유롭게 관리할 수 있습니다.</p>
+  </footer>
+
+  <!-- Modal: Add Unit -->
+  <div id="unitModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📚 새 단원 추가</h3>
+        <button class="close-modal" data-close="unitModal" type="button">✕</button>
+      </div>
+      <form id="unitForm" class="modal-form">
+        <label>단원 번호/이름 (예: 5단원)
+          <input id="unitBadgeInput" type="text" required placeholder="5단원" />
+        </label>
+        <label>단원 제목
+          <input id="unitTitleInput" type="text" required placeholder="예: 토론과 논증의 기술" />
+        </label>
+        <label>학습 목표
+          <textarea id="unitGoalInput" rows="2" required placeholder="단원의 핵심 학습 목표를 적어주세요."></textarea>
+        </label>
+        <label>연결할 퀴즈 플랫폼
+          <select id="unitQuizPlatformInput">
+            <option value="Kahoot!">Kahoot!</option>
+            <option value="Quizizz">Quizizz</option>
+            <option value="ZEP Quiz">ZEP Quiz</option>
+            <option value="구글 폼">구글 폼</option>
+            <option value="기타 퀴즈">기타 퀴즈</option>
+          </select>
+        </label>
+        <label>자동 연결 퀴즈 URL (선택)
+          <input id="unitQuizUrlInput" type="url" placeholder="https://kahoot.it 또는 퀴즈 주소" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-outline" data-close="unitModal" type="button">취소</button>
+          <button class="btn btn-primary" type="submit">단원 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Material -->
+  <div id="materialModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📂 수업 자료 올리기</h3>
+        <button class="close-modal" data-close="materialModal" type="button">✕</button>
+      </div>
+      <form id="materialForm" class="modal-form">
+        <label>자료 유형
+          <select id="matTypeInput">
+            <option value="학습지">📄 학습지 / 활동지</option>
+            <option value="PPT">📊 수업 PPT / 슬라이드</option>
+            <option value="영상">🎬 참고 영상</option>
+            <option value="링크">🔗 웹 링크 / 드라이브</option>
+          </select>
+        </label>
+        <label>자료 제목
+          <input id="matTitleInput" type="text" required placeholder="예: 1단원 시의 운율 정리 활동지" />
+        </label>
+        <label>간단 설명
+          <textarea id="matDescInput" rows="2" placeholder="학생들에게 안내할 내용을 적어주세요."></textarea>
+        </label>
+        <label>외부 링크 URL (선택)
+          <input id="matUrlInput" type="url" placeholder="https://drive.google.com/..." />
+        </label>
+        <label>또는 파일 직접 첨부 (PDF, 이미지, 문서 등)
+          <input id="matFileInput" type="file" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-outline" data-close="materialModal" type="button">취소</button>
+          <button class="btn btn-primary" type="submit">자료 올리기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Quiz Link -->
+  <div id="quizLinkModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🎯 단원 퀴즈 자동 연결 설정</h3>
+        <button class="close-modal" data-close="quizLinkModal" type="button">✕</button>
+      </div>
+      <form id="quizLinkForm" class="modal-form">
+        <input id="editQuizUnitId" type="hidden" />
+        <label>퀴즈 플랫폼
+          <select id="editQuizPlatform">
+            <option value="Kahoot!">Kahoot!</option>
+            <option value="Quizizz">Quizizz</option>
+            <option value="ZEP Quiz">ZEP Quiz</option>
+            <option value="구글 폼">구글 폼</option>
+            <option value="기타 퀴즈">기타 퀴즈</option>
+          </select>
+        </label>
+        <label>퀴즈 제목
+          <input id="editQuizTitle" type="text" required placeholder="예: 1단원 핵심 개념 확인 퀴즈" />
+        </label>
+        <label>퀴즈 사이트 URL
+          <input id="editQuizUrl" type="url" placeholder="https://kahoot.it/..." />
+        </label>
+        <p class="helper-text">※ URL을 비워두면 내장 미니 국어 퀴즈로 자동 연결됩니다.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" data-close="quizLinkModal" type="button">취소</button>
+          <button class="btn btn-primary" type="submit">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Padlet Post -->
+  <div id="postModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📌 내 자료 공유하기</h3>
+        <button class="close-modal" data-close="postModal" type="button">✕</button>
+      </div>
+      <form id="postForm" class="modal-form">
+        <label>작성자 (학번/이름)
+          <input id="postAuthorInput" type="text" required placeholder="예: 10205 김민서" />
+        </label>
+        <label>관련 단원
+          <select id="postUnitInput"></select>
+        </label>
+        <label>제목
+          <input id="postTitleInput" type="text" required placeholder="예: 내가 찾은 비유법이 멋진 시!" />
+        </label>
+        <label>내용 / 생각 나누기
+          <textarea id="postContentInput" rows="3" required placeholder="친구들과 공유하고 싶은 생각이나 자료 설명을 써주세요."></textarea>
+        </label>
+        <label>참고 링크 URL (선택)
+          <input id="postUrlInput" type="url" placeholder="https://..." />
+        </label>
+        <label>사진/이미지 첨부 (선택)
+          <input id="postImageInput" type="file" accept="image/*" />
+        </label>
+        <div class="color-picker-row">
+          <span>포스트잇 색상:</span>
+          <div class="color-dots" id="colorDots">
+            <button type="button" class="color-dot active" data-color="yellow" style="background:#fff7cc" aria-label="노랑"></button>
+            <button type="button" class="color-dot" data-color="pink" style="background:#ffe4ec" aria-label="분홍"></button>
+            <button type="button" class="color-dot" data-color="mint" style="background:#e2f7ee" aria-label="민트"></button>
+            <button type="button" class="color-dot" data-color="blue" style="background:#e3f1ff" aria-label="하늘"></button>
+            <button type="button" class="color-dot" data-color="lavender" style="background:#efe6ff" aria-label="라벤더"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" data-close="postModal" type="button">취소</button>
+          <button class="btn btn-primary" type="submit">보드에 올리기 📌</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Built-in Mini Korean Quiz -->
+  <div id="miniQuizModal" class="modal" aria-hidden="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="miniQuizHeader">⚡ 우리 반 미니 국어 퀴즈</h3>
+        <button class="close-modal" data-close="miniQuizModal" type="button">✕</button>
+      </div>
+      <div id="miniQuizBody" class="mini-quiz-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
